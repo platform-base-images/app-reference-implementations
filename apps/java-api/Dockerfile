@@ -9,8 +9,11 @@ COPY src/ ./src/
 RUN mvn package -DskipTests -q
 USER nonroot
 
-# Runtime stage — no shell, no Maven
-FROM ghcr.io/platform-base-images/openjdk-base:1.0.43-distroless
+# Runtime stage — no Maven
+FROM ghcr.io/platform-base-images/openjdk-base:1.0.43@sha256:bb6f6ac80174eac09169389d9f1fc6714c9c4471c5a9e0bc968d8230ef47b29c
+USER root
+RUN apk upgrade --no-cache
+USER nonroot
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"
