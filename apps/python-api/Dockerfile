@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build stage — pip available
-FROM ghcr.io/platform-base-images/python-base:1.0.24@sha256:39d3495979583048732b07a96965ecc6a58fe98c7c628d965353bb9aedecc0eb AS builder
+FROM ghcr.io/platform-base-images/python-base:1.0.29@sha256:900c60a3e452b5e9024a1c413a20d0e6263d0f1f43e8867b83601cdaabf248b5 AS builder
 USER root
 WORKDIR /app
 COPY requirements.txt .
@@ -11,7 +11,7 @@ USER nonroot
 # distroless python image was stuck on an unpatched python-3.14 with no shell to
 # work around it; see platform-base-images/hardened-base). Using the standard
 # variant here instead.
-FROM ghcr.io/platform-base-images/python-base:1.0.24@sha256:39d3495979583048732b07a96965ecc6a58fe98c7c628d965353bb9aedecc0eb
+FROM ghcr.io/platform-base-images/python-base:1.0.29@sha256:900c60a3e452b5e9024a1c413a20d0e6263d0f1f43e8867b83601cdaabf248b5
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"
