@@ -12,9 +12,6 @@ USER nonroot
 # work around it; see platform-base-images/hardened-base). Using the standard
 # variant here instead.
 FROM ghcr.io/platform-base-images/nodejs-base:1.0.28@sha256:f3918ae5c21701d909e615106e5ccccac92d6f4efa71c5e699211a0bce977e27
-USER root
-RUN apk upgrade --no-cache
-USER nonroot
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"

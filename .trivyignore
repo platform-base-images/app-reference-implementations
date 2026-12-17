@@ -15,3 +15,17 @@ CVE-2025-47273
 # (msgpack does not appear in requirements.txt) and not imported by the app.
 # Tracked upstream in platform-base-images/hardened-base; remove once fixed.
 GHSA-6v7p-g79w-8964
+
+# OpenSSL 4.0.3-r8 is bundled by the latest available OpenJDK, nginx,
+# and Python platform base releases. Fixed 4.0.4-r0 packages are not yet
+# included in those base images.
+CVE-2026-107494
+CVE-2026-124709
+
+# Node.js 24.22.3-r2 is bundled by nodejs-base 1.0.28. Fixed Node.js
+# 24.24.0-r0 packages are not yet included in the latest available base
+# release.
+CVE-2026-143941
+CVE-2026-143942
+CVE-2026-143943
+CVE-2026-143948
