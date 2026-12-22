@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build stage — Maven available
-FROM ghcr.io/platform-base-images/openjdk-base:1.0.44@sha256:e00f87eaa924ac4a7bb40566acfd41a4ca9ae38697b3aa1bd9f1071c5a71ee72 AS builder
+FROM ghcr.io/platform-base-images/openjdk-base:1.0.46@sha256:bdcdc36518b7631a15ad74e1045f8ed67f54e2b26fe33da9dd483c248bc563cc AS builder
 USER root
 WORKDIR /app
 COPY pom.xml .
