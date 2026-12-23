@@ -4,9 +4,10 @@ FROM ghcr.io/platform-base-images/openjdk-base:1.0.46@sha256:bdcdc36518b7631a15a
 USER root
 WORKDIR /app
 COPY pom.xml .
-RUN mvn dependency:go-offline -q
+ENV MAVEN_OPTS="-Dmaven.wagon.http.retryHandler.count=5 -Dmaven.wagon.http.retryHandler.requestSentEnabled=true"
+RUN mvn -B -ntp dependency:go-offline -q
 COPY src/ ./src/
-RUN mvn package -DskipTests -q
+RUN mvn -B -ntp package -DskipTests -q
 USER nonroot
 
 # Runtime stage — no shell, no Maven
