@@ -11,7 +11,7 @@ RUN mvn -B -ntp package -DskipTests -q
 USER nonroot
 
 # Runtime stage — no shell, no Maven
-FROM ghcr.io/platform-base-images/openjdk-base:1.0.44-distroless@sha256:0b30b5bfaae25dbfb5953612ed9da557a5f1c2e026c6402bad4196aa01bb7f5e
+FROM ghcr.io/platform-base-images/openjdk-base:1.0.46-distroless@sha256:7a3ded1bb6ee5a53f2c23e75cce52044c5bafe6b8b8837e86ca52d47098b5044
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"
