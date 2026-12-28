@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ghcr.io/platform-base-images/nginx-base:1.0.31@sha256:74e1f55f33cff48a6bb0872413c85add39680591e25adc4bf01dfecfe50740c5
+FROM ghcr.io/platform-base-images/nginx-base:1.0.32@sha256:26e7b99f42bd5ad934c90f8e352e27ecc2b9862c5f666352dced76bc1672e22c
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"

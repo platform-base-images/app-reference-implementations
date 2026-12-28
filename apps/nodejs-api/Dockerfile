@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Build stage — shell and npm available
-FROM ghcr.io/platform-base-images/nodejs-base:1.0.31@sha256:dd5ec75e4cf02ceb92f175487a4ff09dcd3481e4f2b655e1900f2b9ee323050f AS builder
+FROM ghcr.io/platform-base-images/nodejs-base:1.0.32@sha256:9bc71e503c8d09b0a1aaf65a42a2dba211ba8459c8e13c79996d48fc37051e02 AS builder
 USER root
 WORKDIR /app
 COPY package*.json ./
@@ -11,7 +11,7 @@ USER nonroot
 # distroless node image was stuck on an unpatched libnghttp2/npm with no shell to
 # work around it; see platform-base-images/hardened-base). Using the standard
 # variant here instead.
-FROM ghcr.io/platform-base-images/nodejs-base:1.0.31@sha256:dd5ec75e4cf02ceb92f175487a4ff09dcd3481e4f2b655e1900f2b9ee323050f
+FROM ghcr.io/platform-base-images/nodejs-base:1.0.32@sha256:9bc71e503c8d09b0a1aaf65a42a2dba211ba8459c8e13c79996d48fc37051e02
 ARG BUILD_DATE
 ARG GIT_REVISION
 LABEL org.opencontainers.image.source="https://github.com/platform-base-images/app-reference-implementations"
